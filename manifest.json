@@ -1,0 +1,17 @@
+{
+  "name": "Vidhya Vikas Matric Hr.Sec.School, Uthangarai",
+  "short_name": "Vidhya Vikas",
+  "description": "Vidhya Vikas Matric Hr.Sec.School, Uthangarai — Learn, Grow, Excel. 16+ years of educational excellence with 2,100 students and 137 dedicated staff.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1668e3",
+  "icons": [
+    {
+      "src": "assets/images/school-logo.png",
+      "sizes": "256x242",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+  </defs>
+  <rect width="480" height="215" fill="url(#sky)"/>
+  <rect y="215" width="480" height="85" fill="url(#lawn)"/>
+  <!-- Campus Backdrop -->
+  <rect x="40" y="130" width="400" height="86" rx="4" fill="#F1F5F9" opacity="0.9"/>
+  <rect x="70" y="148" width="46" height="46" fill="#93C5FD"/><rect x="136" y="148" width="46" height="46" fill="#93C5FD"/>
+  <rect x="298" y="148" width="46" height="46" fill="#93C5FD"/><rect x="364" y="148" width="46" height="46" fill="#93C5FD"/>
+  <!-- Graduates in Navy Gowns -->
+  <g>
+    <path d="M58 265 L74 176 H102 L118 265 Z" fill="#0F2A56"/><circle cx="88" cy="158" r="14" fill="#E1A379"/>
+    <path d="M126 265 L142 174 H172 L188 265 Z" fill="#1E3A8A"/><circle cx="157" cy="156" r="14" fill="#D5956B"/>
+    <path d="M198 265 L214 172 H244 L260 265 Z" fill="#0F2A56"/><circle cx="229" cy="154" r="14" fill="#E5A97E"/>
+    <path d="M270 265 L286 174 H316 L332 265 Z" fill="#1E3A8A"/><circle cx="301" cy="156" r="14" fill="#D5956B"/>
+    <path d="M342 265 L358 176 H386 L402 265 Z" fill="#0F2A56"/><circle cx="372" cy="158" r="14" fill="#E1A379"/>
+  </g>
+  <!-- Mortarboard Caps Tossed in the Air -->
+  <g fill="#0F172A">
+    <g transform="translate(88 76) rotate(-18)"><polygon points="-20,0 0,-8 20,0 0,8"/><rect x="-10" y="4" width="20" height="8"/><line x1="16" y1="2" x2="20" y2="14" stroke="#FBBF24" stroke-width="2.5"/></g>
+    <g transform="translate(162 56) rotate(14)"><polygon points="-20,0 0,-8 20,0 0,8"/><rect x="-10" y="4" width="20" height="8"/><line x1="16" y1="2" x2="20" y2="14" stroke="#FBBF24" stroke-width="2.5"/></g>
+    <g transform="translate(238 48) rotate(-10)"><polygon points="-20,0 0,-8 20,0 0,8"/><rect x="-10" y="4" width="20" height="8"/><line x1="16" y1="2" x2="20" y2="14" stroke="#FBBF24" stroke-width="2.5"/></g>
+    <g transform="translate(314 66) rotate(20)"><polygon points="-20,0 0,-8 20,0 0,8"/><rect x="-10" y="4" width="20" height="8"/><line x1="16" y1="2" x2="20" y2="14" stroke="#FBBF24" stroke-width="2.5"/></g>
+    <g transform="translate(384 82) rotate(-16)"><polygon points="-20,0 0,-8 20,0 0,8"/><rect x="-10" y="4" width="20" height="8"/><line x1="16" y1="2" x2="20" y2="14" stroke="#FBBF24" stroke-width="2.5"/></g>
+  </g>
+  <!-- Confetti -->
+  <circle cx="120" cy="96" r="3.5" fill="#FBBF24"/><circle cx="205" cy="88" r="3.5" fill="#3B82F6"/>
+  <circle cx="280" cy="82" r="3.5" fill="#EF4444"/><circle cx="350" cy="94" r="3.5" fill="#10B981"/>
+</svg>

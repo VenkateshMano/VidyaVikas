@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vidhyavikasuthangarai.edu.in/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vidhyavikasuthangarai.edu.in/assets/images/hero-campus.jpg</image:loc>
+      <image:title>Vidhya Vikas Matric Hr.Sec.School Campus, Uthangarai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidhyavikasuthangarai.edu.in/assets/images/school-logo.png</image:loc>
+      <image:title>Vidhya Vikas Matric Hr.Sec.School Official Crest</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidhyavikasuthangarai.edu.in/assets/images/real/campus-aerial.jpg</image:loc>
+      <image:title>Aerial View of Vidhya Vikas Campus, Uthangarai</image:title>
+    </image:image>
+  </url>
+</urlset>

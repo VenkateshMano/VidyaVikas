@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+  </defs>
+  <rect width="480" height="145" fill="url(#sky)"/>
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <ellipse cx="90" cy="54" rx="34" ry="14"/><ellipse cx="112" cy="48" rx="22" ry="12"/>
+    <ellipse cx="360" cy="46" rx="40" ry="15"/><ellipse cx="385" cy="40" rx="26" ry="13"/>
+  </g>
+  <!-- Trees Horizon -->
+  <g fill="#166534">
+    <circle cx="30" cy="136" r="24"/><circle cx="70" cy="132" r="28"/><circle cx="115" cy="138" r="20"/>
+    <circle cx="365" cy="136" r="22"/><circle cx="410" cy="130" r="30"/><circle cx="455" cy="136" r="24"/>
+  </g>
+  <!-- Stadium Floodlights -->
+  <g stroke="#475569" stroke-width="3">
+    <line x1="150" y1="145" x2="150" y2="64"/><line x1="330" y1="145" x2="330" y2="64"/>
+  </g>
+  <rect x="136" y="54" width="28" height="10" rx="2" fill="#E2E8F0"/>
+  <rect x="316" y="54" width="28" height="10" rx="2" fill="#E2E8F0"/>
+  <!-- Turf Pitch -->
+  <rect y="142" width="480" height="158" fill="url(#turf)"/>
+  <polygon points="0,175 480,175 480,210 0,210" fill="#22C55E" opacity="0.28"/>
+  <polygon points="0,245 480,245 480,285 0,285" fill="#22C55E" opacity="0.28"/>
+  <!-- Field Lines -->
+  <line x1="0" y1="190" x2="480" y2="190" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <ellipse cx="240" cy="190" rx="70" ry="22" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <!-- Goalpost -->
+  <path d="M180 144 V98 H300 V144" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M184 102 L192 142 M296 102 L288 142" stroke="#E2E8F0" stroke-width="2" opacity="0.7"/>
+  <!-- Soccer Balls in Foreground -->
+  <g transform="translate(178 242)">
+    <circle r="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <polygon points="0,-10 9,-3 6,8 -6,8 -9,-3" fill="#0F172A"/>
+    <path d="M0,-10 V-23 M9,-3 L22,-7 M6,8 L15,19 M-6,8 L-15,19 M-9,-3 L-22,-7" stroke="#0F172A" stroke-width="2"/>
+  </g>
+  <g transform="translate(278 250)">
+    <circle r="20" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <polygon points="0,-8 7,-2 5,6 -5,6 -7,-2" fill="#1D70E8"/>
+    <path d="M0,-8 V-19 M7,-2 L18,-6 M5,6 L12,16 M-5,6 L-12,16 M-7,-2 L-18,-6" stroke="#0F172A" stroke-width="1.8"/>
+  </g>
+</svg>

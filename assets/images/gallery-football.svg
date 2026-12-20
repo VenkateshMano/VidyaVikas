@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+  </defs>
+  <rect width="480" height="120" fill="url(#sky)"/>
+  <g fill="#166534"><circle cx="40" cy="116" r="24"/><circle cx="90" cy="112" r="28"/><circle cx="390" cy="112" r="26"/><circle cx="445" cy="116" r="24"/></g>
+  <rect y="116" width="480" height="184" fill="url(#grass)"/>
+  <line x1="0" y1="162" x2="480" y2="162" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  <!-- Football Players -->
+  <g transform="translate(150 132)">
+    <circle cx="0" cy="0" r="13" fill="#E1A379"/><path d="M-12 16 H12 L15 58 H-15 Z" fill="#FACC15"/>
+    <rect x="-14" y="58" width="12" height="30" fill="#1E3A8A"/><rect x="2" y="58" width="12" height="30" fill="#1E3A8A"/>
+    <path d="M-8 88 L-16 112 M8 88 L22 108" stroke="#E1A379" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(274 128)">
+    <circle cx="0" cy="0" r="13" fill="#D5956B"/><path d="M-12 16 H12 L15 58 H-15 Z" fill="#1D70E8"/>
+    <rect x="-14" y="58" width="12" height="30" fill="#FFFFFF"/><rect x="2" y="58" width="12" height="30" fill="#FFFFFF"/>
+    <path d="M-8 88 L-20 110 M8 88 L16 112" stroke="#D5956B" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(360 136)">
+    <circle cx="0" cy="0" r="12" fill="#E5A97E"/><path d="M-11 15 H11 L14 54 H-14 Z" fill="#FACC15"/>
+    <rect x="-13" y="54" width="11" height="26" fill="#1E3A8A"/><rect x="2" y="54" width="11" height="26" fill="#1E3A8A"/>
+  </g>
+  <!-- Ball in Action -->
+  <circle cx="222" cy="242" r="15" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <polygon points="222,235 228,240 225,247 219,247 216,240" fill="#0F172A"/>
+</svg>

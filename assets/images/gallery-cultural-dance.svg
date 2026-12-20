@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#311042"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient>
+    <radialGradient id="glow1" cx="30%" cy="25%" r="55%"><stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/><stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="72%" cy="25%" r="55%"><stop offset="0%" stop-color="#EC4899" stop-opacity="0.45"/><stop offset="100%" stop-color="#EC4899" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="480" height="225" fill="url(#stage)"/>
+  <rect width="480" height="225" fill="url(#glow1)"/>
+  <rect width="480" height="225" fill="url(#glow2)"/>
+  <rect y="225" width="480" height="75" fill="#78350F"/>
+  <!-- Festive Stage Arch -->
+  <path d="M24 225 V54 Q240 12 456 54 V225" fill="none" stroke="#F59E0B" stroke-width="6" opacity="0.7"/>
+  <!-- Dancers in Traditional Vibrant Costumes -->
+  <g transform="translate(110 112)">
+    <circle cx="0" cy="0" r="14" fill="#E1A379"/><path d="M-12 -6 C-8 -18 8 -18 12 -6 Z" fill="#0F172A"/>
+    <path d="M-14 18 L14 18 L28 96 L-28 96 Z" fill="#EC4899" stroke="#FBBF24" stroke-width="2.5"/>
+    <path d="M-14 26 L-36 10 M14 26 L36 10" stroke="#E1A379" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(240 104)">
+    <circle cx="0" cy="0" r="15" fill="#D5956B"/><path d="M-13 -6 C-9 -19 9 -19 13 -6 Z" fill="#0F172A"/>
+    <path d="M-15 18 L15 18 L32 104 L-32 104 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M-15 26 L-40 12 M15 26 L40 12" stroke="#D5956B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(370 112)">
+    <circle cx="0" cy="0" r="14" fill="#E5A97E"/><path d="M-12 -6 C-8 -18 8 -18 12 -6 Z" fill="#0F172A"/>
+    <path d="M-14 18 L14 18 L28 96 L-28 96 Z" fill="#14B8A6" stroke="#FBBF24" stroke-width="2.5"/>
+    <path d="M-14 26 L-36 10 M14 26 L36 10" stroke="#E5A97E" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

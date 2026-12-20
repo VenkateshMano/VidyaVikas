@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+    <radialGradient id="spot" cx="50%" cy="20%" r="70%"><stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45"/><stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="480" height="215" fill="url(#stage)"/>
+  <rect y="215" width="480" height="85" fill="#78350F"/>
+  <rect width="480" height="220" fill="url(#spot)"/>
+  <!-- Stage Curtains -->
+  <path d="M0 0 H55 C45 75 50 150 38 215 H0 Z" fill="#1D4ED8"/>
+  <path d="M480 0 H425 C435 75 430 150 442 215 H480 Z" fill="#1D4ED8"/>
+  <!-- Banner -->
+  <rect x="132" y="24" width="216" height="30" rx="15" fill="#EFF6FF"/>
+  <text x="240" y="44" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#1E3A8A">SCIENCE EXHIBITION</text>
+  <!-- Tri-Fold Display Boards -->
+  <g>
+    <rect x="56" y="106" width="84" height="62" rx="3" fill="#FFFFFF"/>
+    <rect x="64" y="114" width="68" height="12" fill="#3B82F6"/>
+    <circle cx="84" cy="146" r="12" fill="#38BDF8"/><circle cx="114" cy="146" r="10" fill="#FBBF24"/>
+    <rect x="196" y="98" width="90" height="70" rx="3" fill="#FFFFFF"/>
+    <rect x="204" y="106" width="74" height="12" fill="#10B981"/>
+    <path d="M214 152 L240 124 L268 152" stroke="#1D70E8" stroke-width="4" fill="none"/>
+    <rect x="342" y="106" width="84" height="62" rx="3" fill="#FFFFFF"/>
+    <rect x="350" y="114" width="68" height="12" fill="#F59E0B"/>
+    <circle cx="384" cy="144" r="14" fill="#F97316"/>
+  </g>
+  <!-- Students Presenting -->
+  <g>
+    <circle cx="98" cy="150" r="12" fill="#E1A379"/><path d="M78 192 C78 172 118 172 118 192 Z" fill="#FFFFFF"/>
+    <circle cx="241" cy="146" r="13" fill="#D5956B"/><path d="M219 192 C219 170 263 170 263 192 Z" fill="#FFFFFF"/>
+    <circle cx="384" cy="150" r="12" fill="#E5A97E"/><path d="M364 192 C364 172 404 172 404 192 Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Exhibition Tables -->
+  <rect x="40" y="176" width="400" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="48" y="188" width="384" height="46" fill="#2563EB"/>
+</svg>

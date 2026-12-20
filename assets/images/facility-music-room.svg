@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient>
+  </defs>
+  <rect width="480" height="205" fill="url(#wall)"/>
+  <rect y="205" width="480" height="95" fill="url(#floor)"/>
+  <!-- Acoustic Panels -->
+  <rect x="28" y="28" width="90" height="62" rx="6" fill="#F59E0B" opacity="0.28"/>
+  <rect x="138" y="28" width="90" height="62" rx="6" fill="#1D70E8" opacity="0.16"/>
+  <rect x="248" y="28" width="90" height="62" rx="6" fill="#F59E0B" opacity="0.28"/>
+  <rect x="358" y="28" width="94" height="62" rx="6" fill="#1D70E8" opacity="0.16"/>
+  <!-- Music Notes Wall Accent -->
+  <path d="M174 72 V46 L196 42 V68" stroke="#1E3A8A" stroke-width="3" fill="none"/>
+  <circle cx="170" cy="72" r="5" fill="#1E3A8A"/><circle cx="192" cy="68" r="5" fill="#1E3A8A"/>
+  <!-- Row of Acoustic Guitars -->
+  <g transform="translate(46 116)">
+    <rect x="19" y="0" width="6" height="58" fill="#451A03"/><ellipse cx="22" cy="84" rx="22" ry="28" fill="#D97706" stroke="#78350F" stroke-width="2"/><ellipse cx="22" cy="64" rx="16" ry="18" fill="#D97706"/><circle cx="22" cy="76" r="7" fill="#451A03"/>
+  </g>
+  <g transform="translate(116 116)">
+    <rect x="19" y="0" width="6" height="58" fill="#451A03"/><ellipse cx="22" cy="84" rx="22" ry="28" fill="#B45309" stroke="#78350F" stroke-width="2"/><ellipse cx="22" cy="64" rx="16" ry="18" fill="#B45309"/><circle cx="22" cy="76" r="7" fill="#451A03"/>
+  </g>
+  <g transform="translate(186 116)">
+    <rect x="19" y="0" width="6" height="58" fill="#451A03"/><ellipse cx="22" cy="84" rx="22" ry="28" fill="#F59E0B" stroke="#78350F" stroke-width="2"/><ellipse cx="22" cy="64" rx="16" ry="18" fill="#F59E0B"/><circle cx="22" cy="76" r="7" fill="#451A03"/>
+  </g>
+  <!-- Keyboard & Stand -->
+  <rect x="278" y="164" width="160" height="22" rx="4" fill="#1E293B"/>
+  <rect x="288" y="169" width="140" height="10" fill="#FFFFFF"/>
+  <path d="M300 169 V175 M312 169 V175 M328 169 V175 M340 169 V175 M352 169 V175 M368 169 V175 M380 169 V175 M396 169 V175 M408 169 V175" stroke="#0F172A" stroke-width="3"/>
+  <path d="M310 186 L396 244 M406 186 L320 244" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- Drum Pad -->
+  <ellipse cx="420" cy="238" rx="26" ry="14" fill="#EF4444" stroke="#1E293B" stroke-width="3"/>
+  <rect x="394" y="238" width="52" height="22" fill="#B91C1C"/>
+</svg>
