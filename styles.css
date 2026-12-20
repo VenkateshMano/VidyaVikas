@@ -1162,6 +1162,14 @@ h4 {
   gap: 20px;
 }
 
+.events-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 480px);
+}
+
+.events-grid[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .event-card {
   background: #ffffff;
   border-radius: 16px;
@@ -2153,6 +2161,7 @@ h4 {
   .about-grid,
   .admissions-grid,
   .events-grid,
+  .events-grid[data-count],
   .testimonials-grid,
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2350,6 +2359,7 @@ h4 {
   .about-grid,
   .admissions-grid,
   .events-grid,
+  .events-grid[data-count],
   .testimonials-grid,
   .stats-grid,
   .admission-steps,

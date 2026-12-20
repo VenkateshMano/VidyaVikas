@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
-Sitemap: https://vidhyavikasuthangarai.edu.in/sitemap.xml
+Sitemap: https://venkateshmano.github.io/VidyaVikas/sitemap.xml

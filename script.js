@@ -23,7 +23,7 @@
   const lightboxTitle = document.getElementById("lightboxTitle");
 
   // School admissions WhatsApp number: country code + number, digits only (no +, spaces or dashes).
-  const SCHOOL_WHATSAPP_NUMBER = "919442261934";
+  let schoolWhatsappNumber = "919442261934";
 
   const SEARCH_INDEX = [
     { label: "About Our School & Philosophy", section: "About", href: "#about" },
@@ -232,7 +232,7 @@
 
       // Free click-to-chat link: opens WhatsApp (app on mobile, WhatsApp Web on desktop)
       // with the enquiry pre-filled. The parent taps Send to deliver it.
-      const waUrl = `https://wa.me/${SCHOOL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const waUrl = `https://wa.me/${schoolWhatsappNumber}?text=${encodeURIComponent(message)}`;
       const waRetryLink = document.getElementById("waRetryLink");
       if (waRetryLink) waRetryLink.href = waUrl;
       window.open(waUrl, "_blank", "noopener");
@@ -622,4 +622,273 @@
     );
     observer.observe(statsBanner);
   }
+
+  // Hydrate editable content from CMS data file (data/content.json)
+  function extractYouTubeId(url) {
+    if (!url) return "";
+    const str = String(url).trim();
+    const patterns = [
+      /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+      /^([a-zA-Z0-9_-]{11})$/,
+    ];
+    for (const re of patterns) {
+      const m = str.match(re);
+      if (m) return m[1];
+    }
+    return "";
+  }
+
+  function applyCmsContent(cms) {
+    if (!cms || typeof cms !== "object") return;
+
+    // Hero
+    if (cms.hero) {
+      const pill = document.querySelector(".welcome-pill");
+      if (pill && cms.hero.welcomePill) pill.textContent = cms.hero.welcomePill;
+
+      const h1 = document.querySelector(".hero-left h1");
+      if (h1 && (cms.hero.headlineLine1 || cms.hero.headlineLine2)) {
+        h1.textContent = "";
+        h1.appendChild(document.createTextNode(cms.hero.headlineLine1 || ""));
+        if (cms.hero.headlineLine2) {
+          h1.appendChild(document.createElement("br"));
+          h1.appendChild(document.createTextNode(cms.hero.headlineLine2));
+        }
+      }
+
+      const sub = document.querySelector(".hero-subtitle");
+      if (sub && cms.hero.subtitle) sub.textContent = cms.hero.subtitle;
+
+      const badgeText = document.querySelector(".hero-floating-badge > span:last-child");
+      if (badgeText && (cms.hero.badgeLine1 || cms.hero.badgeLine2)) {
+        badgeText.textContent = "";
+        badgeText.appendChild(document.createTextNode(cms.hero.badgeLine1 || ""));
+        if (cms.hero.badgeLine2) {
+          badgeText.appendChild(document.createElement("br"));
+          const strong = document.createElement("strong");
+          strong.textContent = cms.hero.badgeLine2;
+          badgeText.appendChild(strong);
+        }
+      }
+    }
+
+    // School / Admissions label
+    if (cms.school && cms.school.admissionsLabel) {
+      const eyebrow = document.querySelector("#applyModal .modal-eyebrow");
+      if (eyebrow) eyebrow.textContent = cms.school.admissionsLabel;
+    }
+
+    // About
+    if (cms.about) {
+      const aboutH2 = document.querySelector("#about .about-copy h2");
+      const aboutP = document.querySelector("#about .about-copy p");
+      if (aboutH2 && cms.about.heading) aboutH2.textContent = cms.about.heading;
+      if (aboutP && cms.about.description) aboutP.textContent = cms.about.description;
+    }
+
+    // Video
+    if (cms.video) {
+      const titleEl = document.getElementById("videoModalTitle");
+      if (titleEl && cms.video.title) titleEl.textContent = cms.video.title;
+      const ytId = extractYouTubeId(cms.video.youtubeUrl);
+      if (campusTourVideo && ytId) {
+        campusTourVideo.dataset.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+        if (cms.video.title) campusTourVideo.title = cms.video.title;
+      }
+    }
+
+    // Stats
+    if (Array.isArray(cms.stats)) {
+      const items = document.querySelectorAll(".stats-grid .stat-item");
+      cms.stats.forEach((stat, idx) => {
+        const item = items[idx];
+        if (!item) return;
+        const valEl = item.querySelector(".stat-value");
+        const labelEl = item.querySelector(".stat-label");
+        if (valEl && typeof stat.target === "number") {
+          const suffix = stat.suffix || "";
+          valEl.dataset.target = String(stat.target);
+          valEl.dataset.suffix = suffix;
+          valEl.textContent = `${stat.target.toLocaleString("en-US")}${suffix}`;
+        }
+        if (labelEl && stat.label) labelEl.textContent = stat.label;
+      });
+    }
+
+    // Events
+    if (Array.isArray(cms.events) && cms.events.length) {
+      const eventsGrid = document.querySelector("#events .events-grid");
+      if (eventsGrid) {
+        eventsGrid.textContent = "";
+        eventsGrid.dataset.count = String(cms.events.length >= 3 ? 3 : cms.events.length);
+        cms.events.forEach((ev) => {
+          const article = document.createElement("article");
+          article.className = "event-card";
+
+          const thumb = document.createElement("div");
+          thumb.className = "event-thumb";
+          const img = document.createElement("img");
+          img.src = ev.image || "assets/images/event-pongal-2027.jpg";
+          img.alt = ev.alt || ev.title || "School event";
+          img.loading = "lazy";
+          img.decoding = "async";
+          thumb.appendChild(img);
+
+          const badge = document.createElement("div");
+          badge.className = "date-badge";
+          const strong = document.createElement("strong");
+          strong.textContent = ev.day || "";
+          const span = document.createElement("span");
+          span.textContent = ev.monthYear || "";
+          badge.appendChild(strong);
+          badge.appendChild(span);
+          thumb.appendChild(badge);
+
+          const body = document.createElement("div");
+          body.className = "event-body";
+          const h3 = document.createElement("h3");
+          h3.textContent = ev.title || "";
+          const meta = document.createElement("p");
+          meta.className = "event-meta";
+          meta.textContent = ev.meta || "";
+          body.appendChild(h3);
+          body.appendChild(meta);
+
+          article.appendChild(thumb);
+          article.appendChild(body);
+          eventsGrid.appendChild(article);
+        });
+
+        // Refresh Events entries inside SEARCH_INDEX
+        for (let i = SEARCH_INDEX.length - 1; i >= 0; i--) {
+          if (SEARCH_INDEX[i].section === "Events") SEARCH_INDEX.splice(i, 1);
+        }
+        cms.events.forEach((ev) => {
+          SEARCH_INDEX.push({
+            label: `${ev.title} (${ev.day} ${ev.monthYear})`,
+            section: "Events",
+            href: "#events",
+          });
+        });
+      }
+    }
+
+    // Testimonials
+    if (Array.isArray(cms.testimonials) && cms.testimonials.length) {
+      const grid = document.querySelector("#testimonials .testimonials-grid");
+      if (grid) {
+        grid.textContent = "";
+        cms.testimonials.forEach((t) => {
+          const card = document.createElement("article");
+          card.className = "testimonial-card";
+
+          const img = document.createElement("img");
+          img.className = "avatar";
+          img.src = t.avatar || "assets/images/avatar-priya.svg";
+          img.alt = `${t.name || "Community Member"}, ${t.role || ""}`.trim();
+          img.loading = "lazy";
+          img.decoding = "async";
+
+          const content = document.createElement("div");
+          content.className = "testimonial-content";
+
+          const quote = document.createElement("p");
+          quote.className = "quote";
+          const rawQuote = String(t.quote || "").replace(/^["“]|["”]$/g, "");
+          quote.textContent = `"${rawQuote}"`;
+
+          const meta = document.createElement("div");
+          meta.className = "author-meta";
+          const strong = document.createElement("strong");
+          strong.textContent = t.name || "";
+          const role = document.createElement("span");
+          role.textContent = t.role || "";
+          meta.appendChild(strong);
+          meta.appendChild(role);
+
+          const starsCount = Math.min(5, Math.max(1, Number(t.stars) || 5));
+          const stars = document.createElement("div");
+          stars.className = "stars";
+          stars.setAttribute("aria-label", `${starsCount} out of 5 stars`);
+          stars.textContent = "★".repeat(starsCount);
+
+          content.appendChild(quote);
+          content.appendChild(meta);
+          content.appendChild(stars);
+
+          card.appendChild(img);
+          card.appendChild(content);
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    // Contact
+    if (cms.contact) {
+      const phoneLink = document.querySelector('#contact .contact-list a[href^="tel:"]');
+      if (phoneLink && cms.contact.phoneDisplay) {
+        phoneLink.textContent = cms.contact.phoneDisplay;
+        if (cms.contact.phoneTel) phoneLink.href = `tel:${cms.contact.phoneTel}`;
+      }
+
+      const emailLink = document.querySelector('#contact .contact-list a[href^="mailto:"]');
+      if (emailLink && cms.contact.email) {
+        emailLink.textContent = cms.contact.email;
+        emailLink.href = `mailto:${cms.contact.email}`;
+      }
+
+      const addrSpan = document.querySelector("#contact .contact-list li:last-child span:last-child");
+      if (addrSpan && (cms.contact.addressLine1 || cms.contact.addressLine2)) {
+        addrSpan.textContent = "";
+        addrSpan.appendChild(document.createTextNode(cms.contact.addressLine1 || ""));
+        if (cms.contact.addressLine2) {
+          addrSpan.appendChild(document.createElement("br"));
+          addrSpan.appendChild(document.createTextNode(cms.contact.addressLine2));
+        }
+      }
+
+      if (cms.contact.whatsappNumber) {
+        const cleanDigits = String(cms.contact.whatsappNumber).replace(/\D/g, "");
+        if (cleanDigits) {
+          schoolWhatsappNumber = cleanDigits;
+          const waRetryLink = document.getElementById("waRetryLink");
+          if (waRetryLink) waRetryLink.href = `https://wa.me/${cleanDigits}`;
+        }
+      }
+    }
+
+    // Social Links
+    if (cms.social) {
+      const map = [
+        ["Facebook", cms.social.facebook],
+        ["YouTube", cms.social.youtube],
+        ["Instagram", cms.social.instagram],
+        ["LinkedIn", cms.social.linkedin],
+      ];
+      map.forEach(([label, url]) => {
+        const link = document.querySelector(`#contact .social-links a[aria-label="${label}"]`);
+        if (!link) return;
+        const clean = String(url || "").trim();
+        if (clean && /^https?:\/\//i.test(clean)) {
+          link.href = clean;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else {
+          link.href = "#contact";
+          link.removeAttribute("target");
+          link.removeAttribute("rel");
+        }
+      });
+    }
+  }
+
+  fetch("data/content.json", { cache: "no-cache" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cms) => applyCmsContent(cms))
+    .catch(() => {
+      // Fall back silently to static HTML content when offline or opened via file://
+    });
 })();

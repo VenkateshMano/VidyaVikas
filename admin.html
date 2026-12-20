@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School CMS — Vidhya Vikas Matric Hr.Sec.School</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/images/school-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="assets/images/school-logo.png" alt="Vidhya Vikas Matric Hr.Sec.School Logo" />
+        <div>
+          <h1>Vidhya Vikas CMS</h1>
+          <p>Free GitHub-Powered Website Editor</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field-group">
+          <label for="ghToken">GitHub Personal Access Token</label>
+          <input
+            type="password"
+            id="ghToken"
+            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+            autocomplete="off"
+            required
+          />
+          <small class="field-hint">
+            Stored only in your browser (never uploaded). Needs <code>repo</code> scope (classic) or Contents Read/Write (fine-grained).
+          </small>
+        </div>
+
+        <details class="repo-settings">
+          <summary>Repository Settings (Pre-configured)</summary>
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="ghOwner">Owner</label>
+              <input type="text" id="ghOwner" value="VenkateshMano" required />
+            </div>
+            <div class="field-group">
+              <label for="ghRepo">Repository</label>
+              <input type="text" id="ghRepo" value="VidyaVikas" required />
+            </div>
+            <div class="field-group">
+              <label for="ghBranch">Branch</label>
+              <input type="text" id="ghBranch" value="main" required />
+            </div>
+          </div>
+        </details>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberToken" checked />
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <div class="auth-error" id="authError" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+          Sign In &amp; Open CMS →
+        </button>
+
+        <button type="button" class="btn btn-outline btn-full" id="previewModeBtn">
+          Open in Read-Only Preview Mode
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="index.html">← Back to School Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main CMS Dashboard -->
+  <div class="cms-app" id="cmsApp" hidden>
+    <header class="cms-header">
+      <div class="cms-header-left">
+        <img src="assets/images/school-logo.png" alt="Vidhya Vikas Logo" class="cms-logo" />
+        <div>
+          <strong>Vidhya Vikas CMS</strong>
+          <span class="cms-repo-badge" id="repoBadge">VenkateshMano/VidyaVikas</span>
+        </div>
+      </div>
+
+      <div class="cms-header-actions">
+        <span class="status-pill" id="dirtyPill" hidden>Unsaved changes</span>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          View Site ↗
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="publishBtn">
+          Publish Changes
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" title="Sign out">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <div class="cms-banner" id="readOnlyBanner" hidden>
+      <span><strong>Preview Mode:</strong> Editing locally only. Sign in with your GitHub token to publish live updates.</span>
+      <button type="button" class="btn btn-primary btn-xs" id="switchToLoginBtn">Sign In to Publish</button>
+    </div>
+
+    <div class="cms-layout">
+      <!-- Sidebar / Mobile Tabs -->
+      <nav class="cms-nav" aria-label="CMS Sections">
+        <button type="button" class="cms-tab active" data-tab="hero">Hero &amp; About</button>
+        <button type="button" class="cms-tab" data-tab="video">Campus Video</button>
+        <button type="button" class="cms-tab" data-tab="stats">School Stats</button>
+        <button type="button" class="cms-tab" data-tab="events">Upcoming Events</button>
+        <button type="button" class="cms-tab" data-tab="testimonials">Testimonials</button>
+        <button type="button" class="cms-tab" data-tab="contact">Contact &amp; Socials</button>
+      </nav>
+
+      <!-- Editor Panels -->
+      <main class="cms-main">
+        <!-- Hero & About -->
+        <section class="cms-panel active" data-panel="hero">
+          <div class="panel-head">
+            <h2>Hero Banner &amp; About Section</h2>
+            <p>Update the main headline, welcome text, admissions season badge, and school introduction.</p>
+          </div>
+
+          <div class="card">
+            <h3>Hero Section</h3>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="heroHeadline1">Headline — Line 1</label>
+                <input type="text" id="heroHeadline1" data-bind="hero.headlineLine1" />
+              </div>
+              <div class="field-group">
+                <label for="heroHeadline2">Headline — Line 2</label>
+                <input type="text" id="heroHeadline2" data-bind="hero.headlineLine2" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="heroSubtitle">Hero Subtitle</label>
+              <textarea id="heroSubtitle" rows="2" data-bind="hero.subtitle"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="heroWelcome">Welcome Pill (Desktop)</label>
+                <input type="text" id="heroWelcome" data-bind="hero.welcomePill" />
+              </div>
+              <div class="field-group">
+                <label for="admissionsLabel">Admissions Season Label</label>
+                <input type="text" id="admissionsLabel" data-bind="school.admissionsLabel" placeholder="e.g., Admissions 2026–2027" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="badgeLine1">Trophy Badge — Line 1</label>
+                <input type="text" id="badgeLine1" data-bind="hero.badgeLine1" />
+              </div>
+              <div class="field-group">
+                <label for="badgeLine2">Trophy Badge — Bold Line 2</label>
+                <input type="text" id="badgeLine2" data-bind="hero.badgeLine2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>About Our School</h3>
+            <div class="field-group">
+              <label for="aboutHeading">Section Heading</label>
+              <input type="text" id="aboutHeading" data-bind="about.heading" />
+            </div>
+            <div class="field-group">
+              <label for="aboutDescription">Description</label>
+              <textarea id="aboutDescription" rows="3" data-bind="about.description"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Campus Video -->
+        <section class="cms-panel" data-panel="video">
+          <div class="panel-head">
+            <h2>Campus Tour YouTube Video</h2>
+            <p>Paste any YouTube link (share link, watch link, or Shorts) to update the Watch Video popup.</p>
+          </div>
+
+          <div class="card">
+            <div class="field-group">
+              <label for="videoTitle">Video Modal Title</label>
+              <input type="text" id="videoTitle" data-bind="video.title" />
+            </div>
+            <div class="field-group">
+              <label for="videoUrl">YouTube URL</label>
+              <input type="url" id="videoUrl" data-bind="video.youtubeUrl" placeholder="https://youtu.be/..." />
+            </div>
+            <div class="video-live-preview" id="videoPreviewWrap"></div>
+          </div>
+        </section>
+
+        <!-- School Stats -->
+        <section class="cms-panel" data-panel="stats">
+          <div class="panel-head">
+            <h2>School Achievements &amp; Counters</h2>
+            <p>Edit the 4 animated count-up numbers displayed in the blue achievements banner.</p>
+          </div>
+          <div class="stats-editor-grid" id="statsEditor"></div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="cms-panel" data-panel="events">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Upcoming Events &amp; News</h2>
+              <p>Add, edit, or remove school celebrations. You can also upload event photos directly from your phone or laptop.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addEventBtn">+ Add Event</button>
+          </div>
+          <div class="repeater-list" id="eventsEditor"></div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="cms-panel" data-panel="testimonials">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Community Testimonials</h2>
+              <p>Manage Correspondent, Parent, Student, and Alumni reviews.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addTestimonialBtn">+ Add Testimonial</button>
+          </div>
+          <div class="repeater-list" id="testimonialsEditor"></div>
+        </section>
+
+        <!-- Contact & Socials -->
+        <section class="cms-panel" data-panel="contact">
+          <div class="panel-head">
+            <h2>Contact Information &amp; Social Links</h2>
+            <p>Update the phone number, admissions WhatsApp number, email, address, and social profiles.</p>
+          </div>
+
+          <div class="card">
+            <h3>Contact &amp; Admissions WhatsApp</h3>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="phoneDisplay">Phone (Displayed Text)</label>
+                <input type="text" id="phoneDisplay" data-bind="contact.phoneDisplay" placeholder="094422 61934" />
+              </div>
+              <div class="field-group">
+                <label for="phoneTel">Phone (Dial Link with +91)</label>
+                <input type="text" id="phoneTel" data-bind="contact.phoneTel" placeholder="+919442261934" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="whatsappNumber">WhatsApp Admissions Number (Digits Only)</label>
+                <input type="text" id="whatsappNumber" data-bind="contact.whatsappNumber" placeholder="919442261934" />
+              </div>
+              <div class="field-group">
+                <label for="contactEmail">Admissions Email</label>
+                <input type="email" id="contactEmail" data-bind="contact.email" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="address1">Address — Line 1</label>
+                <input type="text" id="address1" data-bind="contact.addressLine1" />
+              </div>
+              <div class="field-group">
+                <label for="address2">Address — Line 2</label>
+                <input type="text" id="address2" data-bind="contact.addressLine2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Social Media Profiles</h3>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="socialFacebook">Facebook URL</label>
+                <input type="url" id="socialFacebook" data-bind="social.facebook" placeholder="https://www.facebook.com/..." />
+              </div>
+              <div class="field-group">
+                <label for="socialYouTube">YouTube Channel URL</label>
+                <input type="url" id="socialYouTube" data-bind="social.youtube" placeholder="https://www.youtube.com/..." />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="socialInstagram">Instagram URL</label>
+                <input type="url" id="socialInstagram" data-bind="social.instagram" placeholder="https://www.instagram.com/..." />
+              </div>
+              <div class="field-group">
+                <label for="socialLinkedIn">LinkedIn URL (leave blank if none)</label>
+                <input type="url" id="socialLinkedIn" data-bind="social.linkedin" placeholder="https://www.linkedin.com/..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-muted">
+            <div class="backup-row">
+              <div>
+                <h3>Backup Content JSON</h3>
+                <p class="small-muted">Download a local copy of <code>data/content.json</code> anytime.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">Download JSON</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hidden file input for photo uploads -->
+  <input type="file" id="imageUploadInput" accept="image/*" hidden />
+
+  <div class="cms-toast" id="cmsToast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
