@@ -1,0 +1,104 @@
+{
+  "school": {
+    "name": "Vidhya Vikas Matric Hr.Sec.School",
+    "tagline": "Learn • Grow • Excel",
+    "admissionsLabel": "Admissions 2026–2027"
+  },
+  "hero": {
+    "welcomePill": "Welcome to Vidhya Vikas Matric Hr.Sec.School",
+    "headlineLine1": "Building a Brighter",
+    "headlineLine2": "Future Together",
+    "subtitle": "A world-class learning environment to nurture talent, inspire minds and create leaders.",
+    "badgeLine1": "Excellence in Education",
+    "badgeLine2": "for a Better Tomorrow"
+  },
+  "about": {
+    "heading": "Empowering Every Child to Achieve More",
+    "description": "At Vidhya Vikas Matric Hr.Sec.School, we believe in the power of education to transform lives. Our student-centric approach combines academic excellence with values, creativity and compassion.."
+  },
+  "video": {
+    "title": "Campus Tour — Vidhya Vikas Matric Hr.Sec.School",
+    "youtubeUrl": "https://youtu.be/rHGzOoO5WkY"
+  },
+  "stats": [
+    {
+      "key": "students",
+      "label": "Happy Students",
+      "target": 2100,
+      "suffix": ""
+    },
+    {
+      "key": "awards",
+      "label": "Awards & Recognitions",
+      "target": 500,
+      "suffix": "+"
+    },
+    {
+      "key": "staff",
+      "label": "Dedicated Staff",
+      "target": 137,
+      "suffix": ""
+    },
+    {
+      "key": "years",
+      "label": "Years of Excellence",
+      "target": 16,
+      "suffix": "+"
+    }
+  ],
+  "events": [
+    {
+      "title": "Christmas Celebration 2026",
+      "day": "25",
+      "monthYear": "DEC 2026",
+      "meta": "School Ground • 10:00 AM",
+      "image": "assets/images/event-christmas-2027.jpg",
+      "alt": "Decorated Christmas tree and festive celebrations for Christmas Celebration 2026 at Vidhya Vikas school ground"
+    },
+    {
+      "title": "Pongal Celebration 2027",
+      "day": "15",
+      "monthYear": "JAN 2027",
+      "meta": "School Ground • 9:00 AM",
+      "image": "assets/images/event-pongal-2027.jpg",
+      "alt": "Traditional Pongal pot, sugarcane, and colorful kolam decorations for Pongal Celebration 2027 at Vidhya Vikas school ground"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Mr. Sakthivel",
+      "role": "Correspondent",
+      "quote": "Committed to quality education, discipline and holistic growth.",
+      "avatar": "assets/images/real/chairman-portrait.jpg",
+      "stars": 5
+    },
+    {
+      "name": "Priya",
+      "role": "Parent",
+      "quote": "An exceptional school that truly cares!",
+      "avatar": "assets/images/avatar-priya.svg",
+      "stars": 5
+    },
+    {
+      "name": "Vignesh",
+      "role": "Student",
+      "quote": "Excellent teaching and amazing lab facilities.",
+      "avatar": "assets/images/avatar-arjun.svg",
+      "stars": 5
+    }
+  ],
+  "contact": {
+    "phoneDisplay": "094422 61934",
+    "phoneTel": "+919442261934",
+    "whatsappNumber": "919442261934",
+    "email": "admissions@vidhyavikas.edu.in",
+    "addressLine1": "Uthangarai,",
+    "addressLine2": "Krishnagiri, Tamil Nadu"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/vdhyavkas/",
+    "youtube": "https://www.youtube.com/@vidhyavikas1141",
+    "instagram": "https://www.instagram.com/vidhyavikasuthangarai/",
+    "linkedin": ""
+  }
+}
