@@ -181,6 +181,34 @@ code {
   color: var(--muted);
 }
 
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #edf3fc;
+  margin-bottom: 18px;
+}
+
+.auth-mode-tab {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-mode-tab.active {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 3px 10px rgba(11, 37, 79, 0.08);
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

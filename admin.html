@@ -19,11 +19,76 @@
         <img src="assets/images/school-logo.png" alt="Vidhya Vikas Matric Hr.Sec.School Logo" />
         <div>
           <h1>Vidhya Vikas CMS</h1>
-          <p>Free GitHub-Powered Website Editor</p>
+          <p>School Website Admin Panel</p>
         </div>
       </div>
 
-      <form id="loginForm" class="auth-form">
+      <div class="auth-mode-tabs" role="tablist" aria-label="Sign in method">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="staff" role="tab" aria-selected="true">
+          Staff Login
+        </button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="github" role="tab" aria-selected="false">
+          Developer Token
+        </button>
+      </div>
+
+      <!-- Mode 1: Staff Username + Password (Cloudflare Worker Backend) -->
+      <form id="staffLoginForm" class="auth-form">
+        <div class="field-group">
+          <label for="staffUsername">Username</label>
+          <input
+            type="text"
+            id="staffUsername"
+            placeholder="e.g., admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="staffPassword">Password</label>
+          <input
+            type="password"
+            id="staffPassword"
+            placeholder="Enter staff password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <details class="repo-settings" id="workerSettingsDetails">
+          <summary>CMS Server URL (Cloudflare Worker)</summary>
+          <div class="field-group">
+            <label for="cmsApiUrl">Worker URL</label>
+            <input
+              type="url"
+              id="cmsApiUrl"
+              placeholder="https://vidhyavikas-cms.yourname.workers.dev"
+            />
+            <small class="field-hint">
+              Deploy <code>cms-worker/worker.js</code> on Cloudflare Workers Free Tier and paste your Worker URL here once.
+            </small>
+          </div>
+        </details>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberStaff" checked />
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <div class="auth-error" id="staffAuthError" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="staffLoginBtn">
+          Sign In &amp; Open CMS →
+        </button>
+
+        <button type="button" class="btn btn-outline btn-full" id="previewModeBtn">
+          Open in Read-Only Preview Mode
+        </button>
+      </form>
+
+      <!-- Mode 2: Developer Direct GitHub Token -->
+      <form id="loginForm" class="auth-form" hidden>
         <div class="field-group">
           <label for="ghToken">GitHub Personal Access Token</label>
           <input
@@ -34,7 +99,7 @@
             required
           />
           <small class="field-hint">
-            Stored only in your browser (never uploaded). Needs <code>repo</code> scope (classic) or Contents Read/Write (fine-grained).
+            For site developer only. Stored locally in your browser (never uploaded).
           </small>
         </div>
 
@@ -64,11 +129,7 @@
         <div class="auth-error" id="authError" hidden></div>
 
         <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
-          Sign In &amp; Open CMS →
-        </button>
-
-        <button type="button" class="btn btn-outline btn-full" id="previewModeBtn">
-          Open in Read-Only Preview Mode
+          Sign In with GitHub Token →
         </button>
       </form>
 

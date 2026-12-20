@@ -3,11 +3,25 @@
    ========================================================================== */
 
 (() => {
-  const STORAGE_KEY = "vidhya_vikas_cms_auth_v1";
+  const STORAGE_KEY = "vidhya_vikas_cms_auth_v2";
+  const WORKER_URL_KEY = "vidhya_vikas_cms_worker_url_v1";
   const CONTENT_PATH = "data/content.json";
+
+  // Once your Cloudflare Worker is deployed, paste its URL here so school staff
+  // never need to enter a server URL — only their Username & Password.
+  const DEFAULT_CMS_API_URL = "";
 
   const authScreen = document.getElementById("authScreen");
   const cmsApp = document.getElementById("cmsApp");
+  const staffLoginForm = document.getElementById("staffLoginForm");
+  const staffLoginBtn = document.getElementById("staffLoginBtn");
+  const staffAuthError = document.getElementById("staffAuthError");
+  const staffUsernameInput = document.getElementById("staffUsername");
+  const staffPasswordInput = document.getElementById("staffPassword");
+  const cmsApiUrlInput = document.getElementById("cmsApiUrl");
+  const workerSettingsDetails = document.getElementById("workerSettingsDetails");
+  const rememberStaffInput = document.getElementById("rememberStaff");
+
   const loginForm = document.getElementById("loginForm");
   const loginBtn = document.getElementById("loginBtn");
   const previewModeBtn = document.getElementById("previewModeBtn");
@@ -35,6 +49,10 @@
   const videoPreviewWrap = document.getElementById("videoPreviewWrap");
 
   const state = {
+    mode: "staff", // "staff" (Cloudflare Worker) | "github" (direct PAT) | "preview"
+    apiUrl: (DEFAULT_CMS_API_URL || localStorage.getItem(WORKER_URL_KEY) || "").replace(/\/+$/, ""),
+    sessionToken: "",
+    staffUser: "",
     token: "",
     owner: "VenkateshMano",
     repo: "VidyaVikas",
@@ -45,6 +63,29 @@
     dirty: false,
     pendingUploadCallback: null,
   };
+
+  if (cmsApiUrlInput) {
+    cmsApiUrlInput.value = state.apiUrl;
+    if (!state.apiUrl && workerSettingsDetails) {
+      workerSettingsDetails.open = true;
+    }
+  }
+
+  // Auth mode tab switcher (Staff Login vs Developer Token)
+  document.querySelectorAll("[data-auth-mode]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const mode = tab.dataset.authMode;
+      document.querySelectorAll("[data-auth-mode]").forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      staffLoginForm.hidden = mode !== "staff";
+      loginForm.hidden = mode !== "github";
+      staffAuthError.hidden = true;
+      authError.hidden = true;
+    });
+  });
 
   let toastTimer = null;
   function showToast(message, type = "") {
@@ -109,7 +150,32 @@
     cur[keys[keys.length - 1]] = value;
   }
 
-  // GitHub API helper
+  // Cloudflare Worker API helper (Staff Username/Password mode)
+  async function workerRequest(endpoint, options = {}) {
+    const base = (state.apiUrl || "").replace(/\/+$/, "");
+    if (!base) throw new Error("CMS Server URL is not configured yet.");
+    const headers = { ...(options.headers || {}) };
+    if (state.sessionToken) {
+      headers.Authorization = `Bearer ${state.sessionToken}`;
+    }
+    const res = await fetch(`${base}${endpoint}`, {
+      ...options,
+      headers,
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(body.error || `CMS server error (${res.status})`);
+    }
+    return body;
+  }
+
+  async function loadContentFromWorker() {
+    const res = await workerRequest("/api/content");
+    state.contentSha = res.sha || null;
+    return res.data;
+  }
+
+  // GitHub API helper (Developer PAT mode)
   async function ghRequest(endpoint, options = {}) {
     const headers = {
       Accept: "application/vnd.github+json",
@@ -145,39 +211,47 @@
   }
 
   async function publishContentToGitHub() {
-    if (state.readOnly || !state.token) {
-      showToast("Sign in with your GitHub token to publish live updates.", "error");
+    if (state.readOnly || (state.mode === "staff" && !state.sessionToken) || (state.mode === "github" && !state.token)) {
+      showToast("Sign in to publish live updates.", "error");
       return;
     }
 
     publishBtn.disabled = true;
     publishBtn.textContent = "Publishing...";
     try {
-      // Refresh latest SHA right before writing to avoid stale-SHA conflicts
-      try {
-        const latest = await ghRequest(
-          `/repos/${state.owner}/${state.repo}/contents/${CONTENT_PATH}?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`
-        );
-        state.contentSha = latest.sha;
-      } catch (_) {
-        // File might not exist yet on branch
+      if (state.mode === "staff") {
+        const result = await workerRequest("/api/content", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: state.data, sha: state.contentSha }),
+        });
+        state.contentSha = result.sha || state.contentSha;
+      } else {
+        try {
+          const latest = await ghRequest(
+            `/repos/${state.owner}/${state.repo}/contents/${CONTENT_PATH}?ref=${encodeURIComponent(state.branch)}&_=${Date.now()}`
+          );
+          state.contentSha = latest.sha;
+        } catch (_) {
+          // File might not exist yet on branch
+        }
+
+        const prettyJson = `${JSON.stringify(state.data, null, 2)}\n`;
+        const payload = {
+          message: "Update website content via School CMS",
+          content: utf8ToBase64(prettyJson),
+          branch: state.branch,
+        };
+        if (state.contentSha) payload.sha = state.contentSha;
+
+        const result = await ghRequest(`/repos/${state.owner}/${state.repo}/contents/${CONTENT_PATH}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        state.contentSha = result.content && result.content.sha ? result.content.sha : state.contentSha;
       }
 
-      const prettyJson = `${JSON.stringify(state.data, null, 2)}\n`;
-      const payload = {
-        message: "Update website content via School CMS",
-        content: utf8ToBase64(prettyJson),
-        branch: state.branch,
-      };
-      if (state.contentSha) payload.sha = state.contentSha;
-
-      const result = await ghRequest(`/repos/${state.owner}/${state.repo}/contents/${CONTENT_PATH}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      state.contentSha = result.content && result.content.sha ? result.content.sha : state.contentSha;
       setDirty(false);
       showToast("Published! Live website will update in ~30–60 seconds.", "success");
     } catch (err) {
@@ -218,38 +292,49 @@
   }
 
   async function uploadImageToGitHub(file, prefix) {
-    if (state.readOnly || !state.token) {
-      showToast("Sign in with your GitHub token to upload photos.", "error");
+    if (state.readOnly || (state.mode === "staff" && !state.sessionToken) || (state.mode === "github" && !state.token)) {
+      showToast("Sign in to upload photos.", "error");
       return null;
     }
-    const safeName = file.name
-      .toLowerCase()
-      .replace(/\.[^.]+$/, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 32) || "photo";
-    const repoPath = `assets/images/uploads/${prefix}-${safeName}-${Date.now()}.jpg`;
 
     showToast("Compressing & uploading photo...");
     const { base64 } = await compressImageToBase64(file, prefix === "avatar" ? 400 : 1200);
 
-    await ghRequest(`/repos/${state.owner}/${state.repo}/contents/${repoPath}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: `Upload ${prefix} image via School CMS`,
-        content: base64,
-        branch: state.branch,
-      }),
-    });
+    let repoPath = "";
+    if (state.mode === "staff") {
+      const res = await workerRequest("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prefix, filename: file.name, base64 }),
+      });
+      repoPath = res.path;
+    } else {
+      const safeName = file.name
+        .toLowerCase()
+        .replace(/\.[^.]+$/, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 32) || "photo";
+      repoPath = `assets/images/uploads/${prefix}-${safeName}-${Date.now()}.jpg`;
+
+      await ghRequest(`/repos/${state.owner}/${state.repo}/contents/${repoPath}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: `Upload ${prefix} image via School CMS`,
+          content: base64,
+          branch: state.branch,
+        }),
+      });
+    }
 
     showToast("Photo uploaded! Click 'Publish Changes' to save it to the site.", "success");
     return repoPath;
   }
 
   function triggerImageUpload(prefix, onUploaded) {
-    if (state.readOnly || !state.token) {
-      showToast("Sign in with your GitHub token to upload new photos.", "error");
+    if (state.readOnly || (state.mode === "staff" && !state.sessionToken) || (state.mode === "github" && !state.token)) {
+      showToast("Sign in to upload new photos.", "error");
       return;
     }
     state.pendingUploadCallback = { prefix, onUploaded };
@@ -634,7 +719,13 @@
   }
 
   function renderAll() {
-    repoBadge.textContent = `${state.owner}/${state.repo} (${state.branch})`;
+    if (state.mode === "staff" && state.staffUser) {
+      repoBadge.textContent = `Signed in as ${state.staffUser}`;
+    } else if (state.readOnly) {
+      repoBadge.textContent = "Preview Mode (Read-Only)";
+    } else {
+      repoBadge.textContent = `${state.owner}/${state.repo} (${state.branch})`;
+    }
     readOnlyBanner.hidden = !state.readOnly;
     publishBtn.disabled = state.readOnly;
     renderSimpleBindings();
@@ -701,23 +792,89 @@
   function signOut() {
     localStorage.removeItem(STORAGE_KEY);
     state.token = "";
+    state.sessionToken = "";
+    state.staffUser = "";
     state.readOnly = false;
     setDirty(false);
     cmsApp.hidden = true;
     authScreen.hidden = false;
     ghTokenInput.value = "";
+    staffPasswordInput.value = "";
   }
 
   logoutBtn.addEventListener("click", signOut);
   switchToLoginBtn.addEventListener("click", signOut);
 
-  // Sign In with GitHub Token
+  // Mode 1: Staff Sign In (Username + Password via Cloudflare Worker)
+  staffLoginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    staffAuthError.hidden = true;
+
+    const apiUrl = (cmsApiUrlInput.value.trim() || DEFAULT_CMS_API_URL).replace(/\/+$/, "");
+    if (!apiUrl) {
+      staffAuthError.textContent = "Please enter your Cloudflare Worker URL under 'CMS Server URL' first.";
+      staffAuthError.hidden = false;
+      if (workerSettingsDetails) workerSettingsDetails.open = true;
+      return;
+    }
+
+    staffLoginBtn.disabled = true;
+    staffLoginBtn.textContent = "Signing in...";
+    state.mode = "staff";
+    state.apiUrl = apiUrl;
+    state.readOnly = false;
+
+    try {
+      const loginRes = await workerRequest("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: staffUsernameInput.value.trim(),
+          password: staffPasswordInput.value,
+        }),
+      });
+
+      state.sessionToken = loginRes.token;
+      state.staffUser = loginRes.user || staffUsernameInput.value.trim();
+      localStorage.setItem(WORKER_URL_KEY, state.apiUrl);
+
+      state.data = await loadContentFromWorker();
+
+      if (rememberStaffInput.checked) {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            mode: "staff",
+            apiUrl: state.apiUrl,
+            sessionToken: state.sessionToken,
+            staffUser: state.staffUser,
+          })
+        );
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+
+      setDirty(false);
+      openDashboard();
+      showToast(`Welcome, ${state.staffUser}!`, "success");
+    } catch (err) {
+      staffAuthError.textContent = `Could not sign in: ${err.message}`;
+      staffAuthError.hidden = false;
+      state.sessionToken = "";
+    } finally {
+      staffLoginBtn.disabled = false;
+      staffLoginBtn.textContent = "Sign In & Open CMS →";
+    }
+  });
+
+  // Mode 2: Developer Sign In with GitHub Token
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     authError.hidden = true;
     loginBtn.disabled = true;
     loginBtn.textContent = "Verifying GitHub access...";
 
+    state.mode = "github";
     state.token = ghTokenInput.value.trim();
     state.owner = ghOwnerInput.value.trim() || "VenkateshMano";
     state.repo = ghRepoInput.value.trim() || "VidyaVikas";
@@ -740,6 +897,7 @@
         localStorage.setItem(
           STORAGE_KEY,
           JSON.stringify({
+            mode: "github",
             token: state.token,
             owner: state.owner,
             repo: state.repo,
@@ -752,54 +910,71 @@
 
       setDirty(false);
       openDashboard();
-      showToast("Signed in to GitHub CMS!", "success");
+      showToast("Signed in with GitHub token!", "success");
     } catch (err) {
       authError.textContent = `Could not sign in: ${err.message}`;
       authError.hidden = false;
       state.token = "";
     } finally {
       loginBtn.disabled = false;
-      loginBtn.textContent = "Sign In & Open CMS →";
+      loginBtn.textContent = "Sign In with GitHub Token →";
     }
   });
 
-  // Read-only preview mode (no token required)
+  // Read-only preview mode (no login required)
   previewModeBtn.addEventListener("click", async () => {
+    staffAuthError.hidden = true;
     authError.hidden = true;
+    state.mode = "preview";
     state.token = "";
+    state.sessionToken = "";
     state.readOnly = true;
-    state.owner = ghOwnerInput.value.trim() || "VenkateshMano";
-    state.repo = ghRepoInput.value.trim() || "VidyaVikas";
-    state.branch = ghBranchInput.value.trim() || "main";
 
     try {
       state.data = await loadLocalContent();
       setDirty(false);
       openDashboard();
     } catch (err) {
-      authError.textContent = `Could not load local content: ${err.message}`;
-      authError.hidden = false;
+      staffAuthError.textContent = `Could not load local content: ${err.message}`;
+      staffAuthError.hidden = false;
     }
   });
 
-  // Auto-restore saved session
+  // Auto-restore saved session (Staff Worker session OR Developer GitHub token)
   (async () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!saved || !saved.token) return;
-      state.token = saved.token;
-      state.owner = saved.owner || "VenkateshMano";
-      state.repo = saved.repo || "VidyaVikas";
-      state.branch = saved.branch || "main";
-      state.readOnly = false;
-      ghOwnerInput.value = state.owner;
-      ghRepoInput.value = state.repo;
-      ghBranchInput.value = state.branch;
-      state.data = await loadContentFromGitHub();
-      openDashboard();
+      if (!saved) return;
+
+      if (saved.mode === "staff" && saved.sessionToken && saved.apiUrl) {
+        state.mode = "staff";
+        state.apiUrl = saved.apiUrl;
+        state.sessionToken = saved.sessionToken;
+        state.staffUser = saved.staffUser || "Staff";
+        state.readOnly = false;
+        if (cmsApiUrlInput) cmsApiUrlInput.value = state.apiUrl;
+        state.data = await loadContentFromWorker();
+        openDashboard();
+        return;
+      }
+
+      if (saved.mode === "github" && saved.token) {
+        state.mode = "github";
+        state.token = saved.token;
+        state.owner = saved.owner || "VenkateshMano";
+        state.repo = saved.repo || "VidyaVikas";
+        state.branch = saved.branch || "main";
+        state.readOnly = false;
+        ghOwnerInput.value = state.owner;
+        ghRepoInput.value = state.repo;
+        ghBranchInput.value = state.branch;
+        state.data = await loadContentFromGitHub();
+        openDashboard();
+      }
     } catch (_) {
       localStorage.removeItem(STORAGE_KEY);
       state.token = "";
+      state.sessionToken = "";
     }
   })();
 
